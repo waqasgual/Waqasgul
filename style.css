@@ -1,0 +1,527 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #030816;
+    color: white;
+    overflow-x: hidden;
+    isolation: isolate;
+}
+
+/* SPACE BACKGROUND */
+.space-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 50% 45%, #14254b 0%, #07132d 45%, #020510 100%);
+}
+
+/* HUNDREDS OF STARS */
+.stars {
+    position: absolute;
+    inset: -50%;
+    background-image:
+      radial-gradient(1px 1px at 10% 20%, white 99%, transparent),
+      radial-gradient(1px 1px at 30% 60%, white 99%, transparent),
+      radial-gradient(2px 2px at 70% 40%, white 99%, transparent),
+      radial-gradient(1px 1px at 90% 80%, white 99%, transparent),
+      radial-gradient(2px 2px at 50% 90%, white 99%, transparent),
+      radial-gradient(1px 1px at 20% 80%, white 99%, transparent),
+      radial-gradient(2px 2px at 80% 15%, white 99%, transparent),
+      radial-gradient(1px 1px at 45% 25%, white 99%, transparent);
+    background-size: 75px 75px;
+    animation: starMove 70s linear infinite,
+               twinkle 3s ease-in-out infinite alternate;
+}
+
+.stars::before,
+.stars::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 15% 35%, white 99%, transparent),
+      radial-gradient(2px 2px at 60% 20%, white 99%, transparent),
+      radial-gradient(1px 1px at 85% 75%, white 99%, transparent),
+      radial-gradient(1px 1px at 40% 85%, white 99%, transparent);
+    background-size: 110px 110px;
+}
+
+.stars::after {
+    background-size: 145px 145px;
+    animation: twinkle 2s infinite alternate;
+}
+
+/* SPIRAL GALAXY */
+.galaxy {
+    position: absolute;
+    width: 420px;
+    height: 260px;
+    top: 43%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-18deg);
+    border-radius: 50%;
+    background:
+      repeating-conic-gradient(
+        from 20deg,
+        #152e66 0deg,
+        #804ba5 18deg,
+        #d69bcf 28deg,
+        #244b9a 45deg,
+        #152e66 65deg
+      );
+    filter: blur(12px);
+    opacity: .45;
+    box-shadow: 0 0 70px #426bd0;
+    animation: galaxySpin 65s linear infinite;
+}
+
+.galaxy::after {
+    content: "";
+    position: absolute;
+    inset: 20%;
+    border-radius: 50%;
+    background: radial-gradient(
+        ellipse,
+        #fff0c5,
+        #ffbd79 12%,
+        #9c66be 35%,
+        transparent 75%
+    );
+    filter: blur(12px);
+}
+
+/* GLOWING SUN */
+.sun {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    top: 43%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, white, #ffe58a 35%, orange 75%);
+    box-shadow:
+      0 0 20px #ffcf58,
+      0 0 50px orange,
+      0 0 90px #ff7700;
+    animation: sunGlow 3s ease-in-out infinite alternate;
+}
+
+/* PLANETS */
+.planet {
+    position: absolute;
+    border-radius: 50%;
+}
+
+/* EARTH */
+.earth {
+    width: 35px;
+    height: 35px;
+    top: 15%;
+    left: 10%;
+    background: radial-gradient(circle at 30% 30%, #a5e8ff, #1684df, #071b50);
+    box-shadow: 0 0 25px #1684df;
+    animation: float1 12s ease-in-out infinite alternate;
+}
+
+/* MARS */
+.mars {
+    width: 22px;
+    height: 22px;
+    top: 65%;
+    left: 75%;
+    background: radial-gradient(circle at 30% 30%, #ffbd8a, #ed5429, #6b1408);
+    box-shadow: 0 0 20px #ed5429;
+    animation: float2 10s ease-in-out infinite alternate;
+}
+
+/* SATURN */
+.saturn {
+    width: 30px;
+    height: 30px;
+    top: 80%;
+    left: 15%;
+    background: #d9b77d;
+    box-shadow: 0 0 20px #d9b77d;
+    animation: float3 13s ease-in-out infinite alternate;
+}
+
+.saturn::after {
+    content: "";
+    position: absolute;
+    width: 48px;
+    height: 13px;
+    border: 2px solid #e7d09a;
+    border-radius: 50%;
+    top: 8px;
+    left: -11px;
+    transform: rotate(-25deg);
+}
+
+/* PURPLE PLANET */
+.purple {
+    width: 45px;
+    height: 45px;
+    top: 35%;
+    left: 85%;
+    background: radial-gradient(circle at 30% 30%, #e9baff, #9744e5, #35105f);
+    box-shadow: 0 0 30px #9744e5;
+    animation: float4 14s ease-in-out infinite alternate;
+}
+
+/* GREEN PLANET */
+.green {
+    width: 18px;
+    height: 18px;
+    top: 45%;
+    left: 20%;
+    background: radial-gradient(circle at 30% 30%, #b8ffcf, #18b879, #07503d);
+    box-shadow: 0 0 18px #18b879;
+    animation: float5 9s ease-in-out infinite alternate;
+}
+
+/* GOLD PLANET */
+.gold {
+    width: 26px;
+    height: 26px;
+    top: 10%;
+    left: 65%;
+    background: radial-gradient(circle at 30% 30%, #fff1a8, #e3a51a, #76500a);
+    box-shadow: 0 0 22px #e3a51a;
+    animation: float6 15s ease-in-out infinite alternate;
+}
+
+/* ICE PLANET */
+.ice {
+    width: 14px;
+    height: 14px;
+    top: 75%;
+    left: 50%;
+    background: #9ceaff;
+    box-shadow: 0 0 20px #55dfff;
+    animation: float7 11s ease-in-out infinite alternate;
+}
+
+/* SHOOTING STARS */
+.shooting-star {
+    position: absolute;
+    width: 110px;
+    height: 2px;
+    top: 15%;
+    left: -150px;
+    background: linear-gradient(90deg, transparent, white);
+    box-shadow: 0 0 12px white;
+    transform: rotate(-25deg);
+    animation: shooting 8s linear infinite;
+}
+
+.shooting-star.second {
+    top: 55%;
+    animation-delay: 4s;
+    animation-duration: 10s;
+}
+
+/* ANIMATIONS */
+@keyframes starMove {
+    to { transform: translate(100px, 100px); }
+}
+
+@keyframes twinkle {
+    from { opacity: .35; }
+    to { opacity: 1; }
+}
+
+@keyframes galaxySpin {
+    to { transform: translate(-50%, -50%) rotate(342deg); }
+}
+
+@keyframes sunGlow {
+    to { filter: brightness(1.5); }
+}
+
+@keyframes float1 {
+    to { transform: translate(65px, 45px); }
+}
+
+@keyframes float2 {
+    to { transform: translate(-55px, -65px); }
+}
+
+@keyframes float3 {
+    to { transform: translate(65px, -55px); }
+}
+
+@keyframes float4 {
+    to { transform: translate(-65px, 75px); }
+}
+
+@keyframes float5 {
+    to { transform: translate(45px, -55px); }
+}
+
+@keyframes float6 {
+    to { transform: translate(-75px, 50px); }
+}
+
+@keyframes float7 {
+    to { transform: translate(55px, -65px); }
+}
+
+@keyframes shooting {
+    0% { left: -150px; top: 15%; opacity: 0; }
+    8% { opacity: 1; }
+    35% { left: 110%; top: 55%; opacity: 0; }
+    100% { left: 110%; opacity: 0; }
+}
+
+/* WEBSITE HEADER */
+header {
+    padding: 22px 18px;
+    text-align: center;
+    background: #06112688;
+    backdrop-filter: blur(8px);
+}
+
+.logo {
+    color: #55c8ff;
+    font-size: 27px;
+    letter-spacing: 3px;
+    text-shadow: 0 0 15px #1684df;
+    margin-bottom: 18px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #55c8ff;
+}
+
+/* HOME */
+.hero {
+    min-height: 520px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 18px;
+}
+
+.welcome {
+    color: #a5cfff;
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    color: white;
+    margin-bottom: 15px;
+    text-shadow: 0 0 15px #1684df;
+}
+
+.hero h1 span {
+    color: #38bdf8;
+}
+
+.hero h3 {
+    color: #d8eaff;
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+.intro {
+    color: #d1dced;
+    line-height: 1.7;
+    max-width: 320px;
+}
+
+.button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 13px 28px;
+    border-radius: 30px;
+    color: white;
+    text-decoration: none;
+    background: linear-gradient(90deg, #0877d1, #7548d9);
+    box-shadow: 0 0 20px #1684df77;
+}
+
+/* CONTENT CARDS */
+.card {
+    max-width: 500px;
+    margin: 25px auto;
+    padding: 28px 20px;
+    text-align: center;
+    border-radius: 18px;
+    background: #101d36bb;
+    border: 1px solid #5bbdff55;
+    backdrop-filter: blur(8px);
+}
+
+.card h2 {
+    color: #55c8ff;
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px #1684df;
+}
+
+.card p {
+    color: #e0eaff;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 10px;
+    color: #9cb4d4;
+    font-size: 13px;
+}
+
+@media (max-width: 400px) {
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .galaxy {
+        width: 340px;
+        height: 210px;
+    }
+}
+
+.profile-card {
+  text-align: center;
+  margin: 30px auto;
+  padding: 25px;
+  max-width: 350px;
+  background: rgba(10, 20, 60, 0.65);
+  border: 1px solid #35baff;
+  border-radius: 22px;
+  box-shadow: 0 0 25px #168bff;
+}
+
+.profile-img {
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #38caff;
+  box-shadow: 0 0 20px #00aaff;
+}
+
+.profile-card h2 {
+  color: #48caff;
+}
+
+.profile-card p {
+  color: white;
+}
+
+.social-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.social-buttons a {
+  color: white;
+  text-decoration: none;
+  padding: 11px 15px;
+  border-radius: 25px;
+  font-weight: bold;
+}
+
+.whatsapp { background: #159e50; }
+.instagram { background: #d62976; }
+.email { background: #2475d5; }
+
+/* Profile photo glowing animation */
+.profile-img {
+  animation: photoGlow 2s infinite alternate;
+}
+
+@keyframes photoGlow {
+  from {
+    box-shadow: 0 0 10px #00aaff;
+  }
+  to {
+    box-shadow: 0 0 30px #00e5ff, 0 0 45px #0066ff;
+  }
+}
+
+/* Social buttons hover effect */
+.social-buttons a {
+  transition: 0.3s ease;
+}
+
+.social-buttons a:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px #ffffff;
+}
+
+/* Welcome animation */
+.profile-card {
+  animation: welcomeShow 1.8s ease-out;
+}
+
+@keyframes welcomeShow {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Beautiful heading glow */
+.profile-card h2 {
+  text-shadow: 0 0 10px #00bfff,
+               0 0 25px #0088ff;
+}
+
+.about-card {
+  margin: 25px auto;
+  padding: 25px;
+  max-width: 700px;
+  text-align: center;
+  background: rgba(10, 20, 60, 0.75);
+  border: 1px solid #38bfff;
+  border-radius: 22px;
+  box-shadow: 0 0 22px rgba(0, 170, 255, 0.35);
+}
+
+.about-card h2,
+.about-card h3 {
+  color: #42c5ff;
+  text-shadow: 0 0 12px #008cff;
+}
+
+.about-card p {
+  color: #e3efff;
+  font-size: 16px;
+  line-height: 1.8;
+}
